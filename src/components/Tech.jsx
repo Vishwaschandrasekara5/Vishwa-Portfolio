@@ -38,7 +38,7 @@ const Skills = () => {
 
   return (
     <section id="skills" className="py-20 relative overflow-hidden">
-      <div className="container mx-auto px-4">
+      <div className={`${styles.padding} max-w-7xl mx-auto relative z-10`}>
         <motion.div variants={textVariant()}>
           <p className={`${styles.sectionSubText} text-center`}>My technical expertise</p>
           <h2 className={`${styles.sectionHeadText} text-center`}>Tools & Technologies.</h2>
@@ -50,7 +50,7 @@ const Skills = () => {
           I've developed a diverse set of skills throughout my academic journey and personal projects.
         </motion.p>
 
-        <div className="grid grid-cols-5 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6 lg:gap-8 max-w-6xl mx-auto">
           {skills.map((skill, index) => (
             <motion.div
               key={skill.name}
@@ -59,15 +59,15 @@ const Skills = () => {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="flex flex-col items-center group"
             >
-              <div className="p-6 rounded-xl bg-[#1a2333]/30 backdrop-blur-sm hover:bg-[#1a2333]/50 transition-all duration-300 group-hover:scale-110">
+              <div className="p-3 sm:p-4 lg:p-6 rounded-xl bg-[#1a2333]/30 backdrop-blur-sm hover:bg-[#1a2333]/50 transition-all duration-300 group-hover:scale-110">
                 <img
                   src={skill.icon}
                   alt={skill.name}
-                  className="w-16 h-16 group-hover:filter group-hover:drop-shadow-[0_0_15px_rgba(59,130,246,0.6)] transition-all duration-300"
+                  className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 group-hover:filter group-hover:drop-shadow-[0_0_15px_rgba(59,130,246,0.6)] transition-all duration-300"
                   style={{ filter: skill.name === 'AWS' ? 'brightness(0) invert(1)' : undefined }}
                 />
               </div>
-              <span className="mt-4 text-sm text-gray-400 group-hover:text-white transition-colors duration-300 font-medium">
+              <span className="mt-2 sm:mt-3 lg:mt-4 text-xs sm:text-sm text-gray-400 group-hover:text-white transition-colors duration-300 font-medium text-center">
                 {skill.name}
               </span>
             </motion.div>
